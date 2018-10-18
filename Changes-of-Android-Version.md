@@ -1,6 +1,16 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
 
 ## Android Lollipop
+Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/versions/marshmallow))
+
+### Highlighted Behavior Changes
+* [Runtime Permissions](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
+* Moving away from OpenSSL to BoringSSL
+* [Updated to access to hardware identifier](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-hardware-id)
+* [Text Selection](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-text-selection)
+* Android Keystore System Updated
+
+## Android Lollipop
 Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.com/about/versions/lollipop))
 
 ### Highlighted Behavior Changes
