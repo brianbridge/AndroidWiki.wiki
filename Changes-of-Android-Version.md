@@ -1,8 +1,42 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
-## Android 4.4 (KitKat API 19)
-[Official Document](https://developer.android.com/about/versions/android-4.4)
 
-Highlighted Behavior Changes:
+## Android Lollipop
+Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.com/about/versions/lollipop))
+
+### Highlighted Behavior Changes
+* [Notification system update](https://developer.android.com/about/versions/android-5.0-changes#BehaviorNotifications)
+* 64-Bit support in the Android NDK
+* [Service Binding](https://developer.android.com/about/versions/android-5.0-changes#BindService)
+* App independent permission system online
+* Lockscreen widget support removed
+* Support for managed profiles
+
+### Support for managed profiles
+Check intent accessibility before you use it
+```java
+Intent intent = new Intent(AlarmClock.ACTION_SET_TIMER);
+if (intent.resolveActivity(getPackageManager()) != null) {
+  // ok to access through managed profile
+} else {
+  // exception case
+}
+```
+Use FileProvider to resolve file instead of using file: path
+
+Get file
+```java
+File file = new File(uri);
+```
+Share file
+```java
+Uri uri = FileProvider.getUriForFile(getContext(),
+        "com.github.pingkiuho.fileprovider", fileToShare);
+```
+
+## Android KitKat
+Versions: 4.4 API 19 ([Official Document](https://developer.android.com/about/versions/android-4.4))
+
+###Highlighted Behavior Changes
 * Access external storage required permission
 * If you call methods on WebView, you need to use [runOnUiThread()](https://developer.android.com/reference/android/app/Activity#runOnUiThread(java.lang.Runnable)) to switch back to UI thread
 * Added [shouldOverrideUrlLoading()](https://developer.android.com/reference/android/webkit/WebViewClient#shouldOverrideUrlLoading(android.webkit.WebView,%20java.lang.String)) to WebViewClient for custom URL handling
