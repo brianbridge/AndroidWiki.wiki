@@ -1,9 +1,19 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
 
-## Android Nougat
-Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.0))
+## Android Oreo
+### Versions: 8.0 API 26 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.0))
+#### Highlights
 
-### Highlights
+## Android Nougat
+### Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
+#### Highlights
+* [App Shortcuts](https://developer.android.com/about/versions/nougat/android-7.1#shortcuts)
+* Round Icon Resources
+* Can fire ACTION_MANAGE_STORAGE Intent to ask user free space for your app
+* Demo User Hint (you can do stuff only in demo env)
+
+### Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.0))
+#### Highlights
 * [Multi-window Support](https://developer.android.com/about/versions/nougat/android-7.0#multi-window_support)
 * [Notification System Updates](https://developer.android.com/guide/topics/ui/notifiers/notifications)
 * Recommended to use SurfaceView instead of TextureView due to the battery saving performance
@@ -18,18 +28,9 @@ Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/ve
 * VR Support
 * [Virtual Files](https://developer.android.com/about/versions/nougat/android-7.0#virtual_files)
 
-Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
-
-### Highlights
-* [App Shortcuts](https://developer.android.com/about/versions/nougat/android-7.1#shortcuts)
-* Round Icon Resources
-
-
-
 ## Android Marshmallow
-Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/versions/marshmallow))
-
-### Highlights
+### Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/versions/marshmallow))
+#### Highlights
 * [Runtime Permissions](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
 * Moving away from OpenSSL to BoringSSL
 * [Updated to access to hardware identifier](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-hardware-id)
@@ -40,9 +41,8 @@ Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/ve
 * Doze, battery saving mechanism
 
 ## Android Lollipop
-Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.com/about/versions/lollipop))
-
-### Highlights
+### Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.com/about/versions/lollipop))
+#### Highlights
 * [Notification system update](https://developer.android.com/about/versions/android-5.0-changes#BehaviorNotifications)
 * 64-Bit support in the Android NDK
 * [Service Binding](https://developer.android.com/about/versions/android-5.0-changes#BindService)
@@ -50,7 +50,7 @@ Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.
 * Lockscreen widget support removed
 * Support for managed profiles
 
-### Support for managed profiles
+#### Support for managed profiles
 Check intent accessibility before you use it
 ```java
 Intent intent = new Intent(AlarmClock.ACTION_SET_TIMER);
@@ -73,9 +73,8 @@ Uri uri = FileProvider.getUriForFile(getContext(),
 ```
 
 ## Android KitKat
-Versions: 4.4 API 19 ([Official Document](https://developer.android.com/about/versions/android-4.4))
-
-### Highlights
+### Versions: 4.4 API 19 ([Official Document](https://developer.android.com/about/versions/android-4.4))
+#### Highlights
 * Access external storage required permission
 * If you call methods on WebView, you need to use [runOnUiThread()](https://developer.android.com/reference/android/app/Activity#runOnUiThread(java.lang.Runnable)) to switch back to UI thread
 * Added [shouldOverrideUrlLoading()](https://developer.android.com/reference/android/webkit/WebViewClient#shouldOverrideUrlLoading(android.webkit.WebView,%20java.lang.String)) to WebViewClient for custom URL handling
