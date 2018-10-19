@@ -1,6 +1,18 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
 
-## Android Lollipop
+## Android Nougat
+Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.0))
+
+### Highlighted Behavior Changes
+* [Multi-window Support](https://developer.android.com/about/versions/nougat/android-7.0#multi-window_support)
+* [Notification System Updates](https://developer.android.com/guide/topics/ui/notifiers/notifications)
+  * 
+
+Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
+
+### Highlighted Behavior Changes
+
+## Android Marshmallow
 Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/versions/marshmallow))
 
 ### Highlighted Behavior Changes
@@ -9,6 +21,9 @@ Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/ve
 * [Updated to access to hardware identifier](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-hardware-id)
 * [Text Selection](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-text-selection)
 * Android Keystore System Updated
+* USB are now set to charge-only mode by default
+* [Android for Work Changes](https://developer.android.com/about/versions/marshmallow/android-6.0-changes#behavior-afw) (Some kind of Managed Profile)
+* Doze, battery saving mechanism
 
 ## Android Lollipop
 Versions: 5.0 API 21, 5.1 API 22 ([Official Document](https://developer.android.com/about/versions/lollipop))
