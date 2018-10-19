@@ -6,7 +6,14 @@ Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/ve
 ### Highlights
 * [Multi-window Support](https://developer.android.com/about/versions/nougat/android-7.0#multi-window_support)
 * [Notification System Updates](https://developer.android.com/guide/topics/ui/notifiers/notifications)
-  * 
+* Recommended to use SurfaceView instead of TextureView due to the battery saving performance
+* Custom [Tile](https://developer.android.com/reference/android/service/quicksettings/Tile) for your app in Quick Settings Panel
+* Mutli-locale system
+* Chrome v51 or above start support to render WebView
+* Javascript injection should execute after the web page has started to load now
+* [Network Security Config](https://developer.android.com/about/versions/nougat/android-7.0#network_security_config)
+* APK Signature Scheme v2
+
 
 Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
 
