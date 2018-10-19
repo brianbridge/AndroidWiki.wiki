@@ -13,11 +13,16 @@ Versions: 7.0 API 24 ([Official Document](https://developer.android.com/about/ve
 * Javascript injection should execute after the web page has started to load now
 * [Network Security Config](https://developer.android.com/about/versions/nougat/android-7.0#network_security_config)
 * APK Signature Scheme v2
-
+* [Scoped Directory Access](https://developer.android.com/about/versions/nougat/android-7.0#scoped_directory_access)
+* [Sustained Performance API](https://developer.android.com/about/versions/nougat/android-7.0#sustained_performance_api) (For long run app)
+* VR Support
+* [Virtual Files](https://developer.android.com/about/versions/nougat/android-7.0#virtual_files)
 
 Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
 
 ### Highlights
+* [App Shortcuts](https://developer.android.com/about/versions/nougat/android-7.1#shortcuts)
+* Round Icon Resources
 
 
 
