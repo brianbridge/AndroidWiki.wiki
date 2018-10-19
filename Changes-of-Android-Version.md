@@ -1,6 +1,6 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
 ## Android Pie
-### Versions: 8.0 API 28 ([Official Document](https://developer.android.com/about/versions/pie/android-9.0))
+### Versions: 9.0 API 28 ([Official Document](https://developer.android.com/about/versions/pie/android-9.0))
 #### Highlights
 * Indoor positioning with Wi-Fi RTT
 * Display cutout support (get real visible area from edge-to-edge device, e.g. M head phone)
