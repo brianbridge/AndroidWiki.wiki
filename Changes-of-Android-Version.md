@@ -1,8 +1,38 @@
 Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
+## Android Pie
+### Versions: 8.0 API 28 ([Official Document](https://developer.android.com/about/versions/pie/android-9.0))
+#### Highlights
+* Indoor positioning with Wi-Fi RTT
+* Display cutout support (get real visible area from edge-to-edge device, e.g. M head phone)
+* Notification support image
+* Notification channel settings simplifies
+* Multi-camera APIs
+* ImageDecoder for drawables and bitmaps (better image loading)
+* AnimatedImageDrawable for .gif & .webp
+* Neural Networks API updates
+* Android Protected Confirmation (Want to ensure user accepted statements? Go for this)
+* Unified biometric authentication dialog (Official biometric prompt dialog)
+* Hardware security module (need further investigation)
+* Several Important and useful scurity feature
 
 ## Android Oreo
-### Versions: 8.0 API 26 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.0))
+### Versions: 8.1 API 27 ([Official Document](https://developer.android.com/about/versions/oreo/android-8.1))
 #### Highlights
+* Neural Networks API
+* Autofill framework updates
+* Added two error codes to Fingerprint system
+* [Cryptography updates](https://developer.android.com/about/versions/oreo/android-8.1#crypto)
+
+### Versions: 8.0 API 26 ([Official Document](https://developer.android.com/about/versions/oreo/android-8.0))
+#### Highlights
+* Picture-in-Picture mode online
+* Notification System Updates(most important! channel property is now mandatory)
+* Autofill framework
+* Downloadable fonts & xml fonts
+* Autosizing TextView
+* [Adaptive icons](https://developer.android.com/guide/practices/ui_guidelines/icon_design_adaptive) (different launch icon depends on OEM)
+* Wide gamut images support (In other words, display photo more beautiful)
+* [WebView APIs update](https://developer.android.com/guide/webapps/managing-webview) (Advance WebView Config)
 
 ## Android Nougat
 ### Versions: 7.1 API 25 ([Official Document](https://developer.android.com/about/versions/nougat/android-7.1))
@@ -27,6 +57,12 @@ Here is the summaries of the Android Version Changes since Android 4.4 (KitKat)
 * [Sustained Performance API](https://developer.android.com/about/versions/nougat/android-7.0#sustained_performance_api) (For long run app)
 * VR Support
 * [Virtual Files](https://developer.android.com/about/versions/nougat/android-7.0#virtual_files)
+* Set default focus view on create by android:focusedByDefault
+* New StrictMode detectors (advance debug helper)
+* [Native cache data](https://developer.android.com/about/versions/oreo/android-8.0)
+* Content provider paging (advantage to load large number of local files)
+* JobScheduler improvements (important for new [background execution limits](https://developer.android.com/about/versions/oreo/android-8.0-changes) mechanism)
+* Support apart of Java8
 
 ## Android Marshmallow
 ### Versions: 6.0 API 23 ([Official Document](https://developer.android.com/about/versions/marshmallow))
