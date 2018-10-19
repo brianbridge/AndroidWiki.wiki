@@ -63,7 +63,7 @@ Uri uri = FileProvider.getUriForFile(getContext(),
 ## Android KitKat
 Versions: 4.4 API 19 ([Official Document](https://developer.android.com/about/versions/android-4.4))
 
-###Highlights
+### Highlights
 * Access external storage required permission
 * If you call methods on WebView, you need to use [runOnUiThread()](https://developer.android.com/reference/android/app/Activity#runOnUiThread(java.lang.Runnable)) to switch back to UI thread
 * Added [shouldOverrideUrlLoading()](https://developer.android.com/reference/android/webkit/WebViewClient#shouldOverrideUrlLoading(android.webkit.WebView,%20java.lang.String)) to WebViewClient for custom URL handling
