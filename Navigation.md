@@ -53,5 +53,80 @@ Navigation stack 是 First in last out 的原理。
 ![](https://codelabs.developers.google.com/codelabs/android-navigation/img/33f82b6a6033ef77.png)<br>
 圖片來源：Codelabs - Android Navigation<br>
 
-#### Navigation XML Tags
-```<navigtion>``` - root / container，裡面可以裝 ```<activity>``` 或 ```<fragment>```
+### 建立新的 destination
+兩個方法建立。圖像或文字編輯。
+```xml
+<fragment
+    android:id="@+id/settings_dest"
+    android:name="com.example.android.codelabs.navigation.SettingsFragment"
+    android:label="@string/settings"
+    tools:layout="@layout/settings_fragment" />
+```
+![](https://codelabs.developers.google.com/codelabs/android-navigation/img/3288abad80e4534f.png)<br>
+圖片來源：Codelabs - Android Navigation<br>
+
+### 建立用來裝 NavHostFragment 的 Activity
+看到 ```<fragment>``` 中的 attrs，大概已經理解到 NavHostFragment 的設定。<br>
+<br>
+```android:name``` 指名它是 NavHostFragment。<br>
+```app:navGraph``` 選擇路線圖。<br>
+```app:defaultNavHost``` 設定是否 default host，true 的話會將 back button 綁到這個 host。<br>
+
+```xml
+<LinearLayout
+    .../>
+    <fragment
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:id="@+id/nav_host_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        app:navGraph="@navigation/mobile_navigation"
+        app:defaultNavHost="true"
+        />
+</LinearLayout>
+```
+
+### 取得重要的 NavController
+要做任何 navigation 的動作時，必須使用 NavController。根據上面的例子，由於使用 NavHostFragment，那當然從 Fragment 上取出 NavController。
+```kotlin
+val host: NavHostFragment = supportFragmentManager.findFragmentById(R.id.my_nav_host_fragment) as NavHostFragment? ?: return
+val navController = host.navController
+```
+如果不是用 Fragment 做 host 的話，還有下面兩個地方可以取得 NavController。
+```kotlin
+View.findNavController()
+Activity.findNavController(viewId: Int)
+```
+
+### 用 NavController 做版面切換
+```kotlin
+// maunally navigate
+NavController.navigate(R.id.next_dest)
+
+// create an OnClickListener via Navigation.createNavigateOnClickListener(@IdRes destId: int, bundle: Bundle)
+button?.setOnClickListener(
+    Navigation.createNavigateOnClickListener(R.id.next_dest, null)
+)
+```
+
+### 轉頁動畫
+跟以往一樣，建立一堆 anim resource。
+![](https://codelabs.developers.google.com/codelabs/android-navigation/img/7ee74e2d1b304273.png)<br>
+圖片來源：Codelabs - Android Navigation<br>
+
+使用 NavOptions 設定動畫
+```kotlin
+val options = navOptions {
+    anim {
+        enter = R.anim.slide_in_right
+        exit = R.anim.slide_out_left
+        popEnter = R.anim.slide_in_left
+        popExit = R.anim.slide_out_right
+    }
+}
+button?.setOnClickListener {
+    findNavController().navigate(R.id.next_dest, null, options)
+}
+```
+
