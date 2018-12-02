@@ -111,7 +111,7 @@ button?.setOnClickListener(
 ```
 
 ### 轉頁動畫
-跟以往一樣，建立一堆 anim resource。
+跟以往一樣，建立一堆 anim resource。<br>
 ![](https://codelabs.developers.google.com/codelabs/android-navigation/img/7ee74e2d1b304273.png)<br>
 圖片來源：Codelabs - Android Navigation<br>
 
