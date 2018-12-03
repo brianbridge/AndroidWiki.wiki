@@ -20,10 +20,10 @@ NAC 有不少強大的功能，下面說重點：
 Navigation stack 是 First in last out 的原理。
 <br><br>
 * **The Up button never exits your app**<br>
-現階段完全不理解這是指什麼
+Action bar 左向的 up button 只會去到最初的 starting destination 然後消失
 <br><br>
 * **Up and Back are identical within your app's task**<br>
-現階段完全不理解這是指什麼
+其實不太明白是什麼意思。大概可能是在說 up 跟 back 的 action 只會影響所在的 task (注意是 task 不是 app)。
 <br><br>
 * **Deep linking and navigating to a destination should yield the same stack**<br>
 同樣是在說 navigation stack 是 First in last out 的原理。不論 deep link 帶 user 到那，從那裡來，回去的時間就回去上一個 destination。不過如果是 form 的時候，不應該讓 user 回上一頁，Android Developers 沒說明應該怎樣處理，估計是回上一個 destination 時立即再回上一個？<br>
