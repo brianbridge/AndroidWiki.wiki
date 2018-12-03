@@ -309,3 +309,59 @@ override fun onSupportNavigateUp(): Boolean {
 }
 ```
 
+### 重頭戲 deep linking
+做過 deep linking 的人都知道那種痛苦。透過 NAC 的幫助，我們可以直接指名 destination，NAV 就會帶著 data 經過 Navigation Graph 上的路線去到該頁面。
+
+#### 從 notification / widget 等
+```kotlin
+val args = Bundle()
+args.putString("myarg", "From Widget");
+val pendingIntent = NavDeepLinkBuilder(context)
+        .setGraph(R.navigation.mobile_navigation)
+        .setDestination(R.id.deeplink_dest)
+        .setArguments(args)
+        .createPendingIntent()
+```
+
+#### 從 code logic
+```kotlin
+val args = Bundle()
+args.putString("myarg", "From Splash");
+val taskStackBuilder = navController.createDeepLink()
+        .setGraph(R.navigation.mobile_navigation)
+        .setDestination(R.id.deeplink_dest)
+        .setArguments(args)
+        .createTaskStackBuilder()
+```
+
+### 透過 Applinks 直接開始指定 destination
+在 Navigation Graph 中加入 ```<deepLink>``` tag 並設定 ```app:uri``` attr 來 listen 指定的 pattern。
+
+mobile_navigation.xml
+```xml
+<fragment
+    android:id="@+id/deeplink_dest"
+    android:name="com.example.android.codelabs.navigation.DeepLinkFragment"
+    android:label="@string/deeplink"
+    tools:layout="@layout/deeplink_fragment">
+
+    <argument
+        android:name="myarg"
+        android:defaultValue="Android!"/>
+
+    <deepLink app:uri="www.example.com/{myarg}" />
+</fragment>
+```
+
+然後在 Manifest 指定用該 Navigation Graph 來處理 deep link。
+```xml
+<activity android:name=".MainActivity">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+
+    <nav-graph android:value="@navigation/mobile_navigation" />
+</activity>
+```
