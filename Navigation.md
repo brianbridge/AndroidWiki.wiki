@@ -215,3 +215,97 @@ val safeArgs = FlowStepFragmentArgs.fromBundle(arguments)
 val flowStepNumber = safeArgs.flowStepNumber
 ```
 
+### 用 Menus，Drawers 或 Bottom Navigation 做 navigate
+這裡所有的 navigation 都是靠 NavigationUI 來實現。
+
+#### Menus
+機制就是靠相同的 menu item id 跟 destination id 來配對
+```xml
+<!-- destination xml -->
+<fragment
+    android:id="@+id/settings_dest"
+    android:name="com.example.android.codelabs.navigation.FlowStepFragment"/>
+
+<!-- menu xml -->
+<item
+    android:id="@+id/settings_dest"
+    android:icon="@drawable/ic_settings"
+    android:menuCategory="secondary"
+    android:title="@string/settings" />
+```
+
+```kotlin
+override fun onOptionsItemSelected(item: MenuItem): Boolean {
+    return item.onNavDestinationSelected(findNavController(R.id.my_nav_host_fragment))
+            || super.onOptionsItemSelected(item)
+}
+```
+
+#### Bottom Navigation
+跟 Menus 的方法同理 (因為同樣是用 menu xml，所以我估計用 custom menu item view 就要用手動方式 call navigate())。
+```xml
+<!-- layout xml-->
+<com.google.android.material.bottomnavigation.BottomNavigationView
+    android:id="@+id/bottom_nav_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:menu="@menu/bottom_nav_menu" />
+
+<!-- menu xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@id/home_dest"
+        android:icon="@drawable/ic_home"
+        android:title="@string/home" />
+    <item
+        android:id="@id/deeplink_dest"
+        android:icon="@drawable/ic_android"
+        android:title="@string/deeplink" />
+</menu>
+```
+```kotlin
+private fun setupBottomNavMenu(navController: NavController) {
+    val bottomNav = findViewById<BottomNavigationView>(R.id.bottom_nav_view)
+    bottomNav?.setupWithNavController(navController)
+}
+```
+
+#### Navigation Drawer
+還是利用 menu xml 做配對。老實說，在真正的 production 上，大多都要用上 custom view，感覺有點雞肋。
+
+##### 建立 menu item
+```xml
+<item
+    android:id="@+id/settings_dest"
+    android:icon="@drawable/ic_settings"
+    android:title="@string/settings" />
+```
+
+##### 連結 NavigationView 跟 NavController。
+```kotlin
+private fun setupNavigationMenu(navController: NavController) {
+    val sideNavView = findViewById<NavigationView>(R.id.nav_view)
+    sideNavView?.setupWithNavController(navController)
+}
+```
+
+##### 連結 ActionBar 跟 NavController 後：
+* 將 destination 的 label 顯示為 ActionBar title 
+* 除最初的 destination ，顯示 up button
+* 在最初的 destination 顯示 drawer icon 
+```kotlin
+private fun setupActionBar(navController: NavController) {
+    drawerLayout = findViewById(R.id.drawer_layout)
+    setupActionBarWithNavController(navController, drawerLayout)
+}
+```
+
+##### 支援 Navigate Up
+讓 NavigationUI 選擇顯示 drawer navigation 或 bottom navigation，基本上取決於 window 的高度。高度不足時，bottom navigation 會令 content 顯示得更少，NavigationUI 便會隱藏 bottom navigation 並顯示 drawer icon。
+```kotlin
+override fun onSupportNavigateUp(): Boolean {
+    return NavigationUI.navigateUp(drawerLayout,
+            findNavController( R.id.my_nav_host_fragment))
+}
+```
+
