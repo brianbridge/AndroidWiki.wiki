@@ -49,7 +49,7 @@ Navigation stack 是 First in last out 的原理。
 ![](https://codelabs.developers.google.com/codelabs/android-navigation/img/4a12227179a0c8cb.png)<br>
 圖片來源：Codelabs - Android Navigation<br>
 
-#### 選取 arrow 即導線時可設定的項目<br>
+#### 選取 action 即導線時可設定的項目<br>
 ![](https://codelabs.developers.google.com/codelabs/android-navigation/img/33f82b6a6033ef77.png)<br>
 圖片來源：Codelabs - Android Navigation<br>
 
@@ -129,4 +129,46 @@ button?.setOnClickListener {
     findNavController().navigate(R.id.next_dest, null, options)
 }
 ```
+### 使用 Actions 做 navigate
+![](https://codelabs.developers.google.com/codelabs/android-navigation/img/82f00bfa471bd0ff.png)<br>
+圖片來源：Codelabs - Android Navigation<br>
 
+先再一句總結，盡量用 Actions 做 navigate。原因在於 Actions 是預先在 Navigate Graph 設定好，在 Navigate Editor 中可以把 business flow 看得一清二楚。另外 Actions 也提供了很多 navigate 上用到的 logic，例如使用 ```app:popUpTo``` attr 去設定該 Action 會一直 pop back-stack 直到指名的 destination。
+
+Navigate Graph 是這樣子
+```xml
+<fragment
+    android:id="@+id/home_dest"
+    android:name="com.example.android.codelabs.navigation.HomeFragment"/>
+
+<fragment
+    android:id="@+id/flow_step_one_dest"
+    android:name="com.example.android.codelabs.navigation.FlowStepFragment">
+
+    <action
+        android:id="@+id/next_action"
+        app:destination="@+id/flow_step_two_dest
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right">
+    </action>
+</fragment>
+
+<fragment
+    android:id="@+id/flow_step_two_dest"
+    android:name="com.example.android.codelabs.navigation.FlowStepFragment">
+    <action
+        android:id="@+id/next_action"
+        app:popUpTo="@+id/home_dest">
+    </action>
+</fragment>
+```
+
+轉頁的 code
+```kotlin
+button?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.next_action, null))
+```
+
+### 用 Safe Args pass data
+Safe Args 是一個 plugin，修復一直無辦法確保 args 中 data type 的問題。
