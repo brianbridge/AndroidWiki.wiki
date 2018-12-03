@@ -171,4 +171,47 @@ button?.setOnClickListener(Navigation.createNavigateOnClickListener(R.id.next_ac
 ```
 
 ### 用 Safe Args pass data
-Safe Args 是一個 plugin，修復一直無辦法確保 args 中 data type 的問題。
+Safe Args 是一個 plugin，修復一直無辦法確保 args 中 data type 的問題。其原理就是根據 Navigate Graph 中 destination 的設定去 generate Args class。
+
+#### Plugin 當然要先 import!
+app/build.gradle
+```groovy
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'androidx.navigation.safeargs'
+
+android { 
+   //...
+}
+```
+
+#### 在 destination 中加入預設的 args
+```xml
+<fragment
+    android:id="@+id/flow_step_one_dest"
+    android:name="com.example.android.codelabs.navigation.FlowStepFragment"
+    tools:layout="@layout/flow_step_one_fragment">
+    <argument
+        android:name="flowStepNumber"
+        app:argType="integer"
+        android:defaultValue="1"/>
+
+    <action...>
+    </action>
+</fragment>
+```
+
+#### 在 code 中使用
+```kotlin
+// sender
+button?.setOnClickListener{
+    val action = HomeFragmentDirections.nextAction()
+    action.setFlowStepNumber(1)
+    findNavController().navigate(action)
+}
+
+// receiver
+val safeArgs = FlowStepFragmentArgs.fromBundle(arguments)
+val flowStepNumber = safeArgs.flowStepNumber
+```
+
